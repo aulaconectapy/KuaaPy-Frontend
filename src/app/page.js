@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   AppBar,
+  Alert,
   Avatar,
   Box,
   Button,
@@ -27,6 +28,7 @@ import {
   EventAvailable,
   PhoneAndroid,
   ShieldOutlined,
+  WarningAmberOutlined,
   AutoAwesome,
   VerifiedUser,
   Speed,
@@ -185,6 +187,39 @@ export default function HomePage() {
           </Toolbar>
         </Container>
       </AppBar>
+
+      {/* AVISO TEMPORAL DE MANTENIMIENTO — visible sin iniciar sesión */}
+      <Box
+        component="section"
+        aria-label="Aviso de mantenimiento"
+        sx={{ bgcolor: '#FFFBEB', borderBottom: '1px solid #FDE68A' }}
+      >
+        <Container maxWidth="lg" sx={{ py: { xs: 1.5, sm: 2 } }}>
+          <Alert
+            severity="warning"
+            icon={<WarningAmberOutlined fontSize="inherit" />}
+            sx={{
+              alignItems: 'center',
+              border: '1px solid #FCD34D',
+              borderRadius: '12px',
+              bgcolor: '#FEF3C7',
+              color: '#78350F',
+              '& .MuiAlert-icon': { color: '#B45309', pt: '4px' },
+              '& .MuiAlert-message': { width: '100%' },
+            }}
+          >
+            <Typography component="p" sx={{ fontWeight: 800, fontSize: '0.96rem', mb: 0.4 }}>
+              Aviso de mantenimiento
+            </Typography>
+            <Typography component="p" sx={{ fontSize: '0.9rem', lineHeight: 1.6 }}>
+              Estamos realizando trabajos de mantenimiento y mejoras en KuaaPy.
+              Durante este proceso, es posible que se presenten intermitencias
+              o interrupciones temporales en algunos servicios. Agradecemos tu
+              comprensión y pedimos disculpas por las molestias.
+            </Typography>
+          </Alert>
+        </Container>
+      </Box>
 
       {/* PORTADA PRINCIPAL (HERO) */}
       <Box
