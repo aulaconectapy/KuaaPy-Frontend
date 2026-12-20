@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { Box, Container, Paper, Stack, Typography } from "@mui/material";
 
