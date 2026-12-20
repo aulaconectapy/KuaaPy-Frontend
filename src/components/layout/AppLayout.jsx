@@ -68,7 +68,7 @@ export default function Layout({ children }) {
 
   // CONTROL DE ACCESO
   useEffect(() => {
-    if (!loading && !user && !pathname.includes("/auth") && pathname !== "/") {
+    if (!loading && !user && !pathname.includes("/auth") && !["/", "/privacidad", "/terminos", "/contacto"].includes(pathname.replace(/\/$/, "") || "/")) {
       router.replace("/auth/login");
     }
   }, [loading, user, router, pathname]);
@@ -188,6 +188,17 @@ export default function Layout({ children }) {
               <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
                 © {new Date().getFullYear()} KuaaPy · Desarrollado por Ezequiel Vargas
               </Typography>
+              <Box component="nav" aria-label="Enlaces legales y de contacto" sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: { xs: 1.5, sm: 3 }, mt: 1.5 }}>
+                {[
+                  ["Política de Privacidad", "/privacidad"],
+                  ["Términos de Uso", "/terminos"],
+                  ["Contacto", "/contacto"]
+                ].map(([label, href]) => (
+                  <Typography key={href} component="a" href={href} variant="body2" sx={{ color: "primary.main", fontWeight: 700, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
+                    {label}
+                  </Typography>
+                ))}
+              </Box>
             </Box>
           </Container>
         </Box>
